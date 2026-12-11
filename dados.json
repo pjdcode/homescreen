@@ -1,0 +1,76 @@
+{
+ "tarefas": [
+  {
+   "id": "mxjk8s3fjvgw",
+   "pessoa": "p1",
+   "texto": "compras",
+   "feito": false
+  },
+  {
+   "id": "f7f049c5",
+   "pessoa": "p1",
+   "texto": "Levar o lixo",
+   "feito": false
+  }
+ ],
+ "compras": [
+  {
+   "id": "mxjk91rnljlm",
+   "nome": "arroz",
+   "feito": false
+  },
+  {
+   "id": "mxjksq98lw34",
+   "nome": "batats",
+   "feito": false
+  },
+  {
+   "id": "mxjkssss3gj8",
+   "nome": "cebnolas",
+   "feito": false
+  },
+  {
+   "id": "a62634ff",
+   "nome": "seriais",
+   "feito": false
+  }
+ ],
+ "eventos": [
+  {
+   "id": "mxjkk5osv695",
+   "titulo": "teste",
+   "data": "2026-12-11",
+   "hora": ""
+  },
+  {
+   "id": "mxjkka9osxfi",
+   "titulo": "teste",
+   "data": "2026-12-19",
+   "hora": ""
+  },
+  {
+   "id": "1bfc9385",
+   "titulo": "Reunião",
+   "data": "2026-12-15",
+   "hora": "14:00"
+  }
+ ],
+ "luzes": {
+  "l1": false,
+  "l3": true
+ },
+ "pessoas": [
+  {
+   "id": "p1",
+   "nome": "Paulo"
+  },
+  {
+   "id": "p2",
+   "nome": "Beta"
+  },
+  {
+   "id": "p3",
+   "nome": "Rita"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "whisper_modelo": "small",
+  "luzes": [
+    {"id": "l1", "nome": "sala",     "ligar": "", "desligar": ""},
+    {"id": "l2", "nome": "cozinha",  "ligar": "", "desligar": ""},
+    {"id": "l3", "nome": "quarto",   "ligar": "", "desligar": ""},
+    {"id": "l4", "nome": "exterior", "ligar": "", "desligar": ""}
+  ],
+  "estores": [
+    {"id": "e1", "nome": "sala",   "abrir": "", "fechar": ""},
+    {"id": "e2", "nome": "quarto", "abrir": "", "fechar": ""}
+  ]
+}
