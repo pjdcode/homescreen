@@ -5,203 +5,207 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Painel da casa</title>
 <style>
-:root{
-  --bg:#F2F6F4; --surface:#FFFFFF; --ink:#1E2B33; --muted:#6A7B84;
-  --line:#DCE5E2; --accent:#2F7D78; --accent-soft:#DDEFEC;
-  --sky:#E3EFF8; --sun:#FFF1CC; --sun-ink:#7A5A00; --danger:#B4473E;
-}
+:root{--bg:#F2F6F4;--surface:#fff;--ink:#1E2B33;--muted:#6A7B84;--line:#DCE5E2;--accent:#2F7D78;--accent-soft:#DDEFEC;--sky:#E3EFF8;--sun:#FFF1CC;--sun-ink:#7A5A00;--danger:#B4473E}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.4}
-main{max-width:none;margin:0;padding:12px 12px 40px;display:grid;gap:14px;
-  grid-template-columns:repeat(12,1fr)}
-section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
-h2{font-size:1.05rem;margin:0 0 12px;font-weight:650}
+body{background:var(--bg);color:var(--ink);font:15px/1.35 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid #7FC4BD;outline-offset:2px}
-.col{grid-column:span 7;display:grid;gap:16px;align-content:start}
-.col>section{min-width:0}
-.tempo{background:var(--sky);border-color:#CFE0EE;padding:12px 16px}
-.atalhos{grid-column:span 5;align-self:start}
-.agenda{grid-column:span 7}
-.compras{grid-column:span 5;align-self:start}
-@media(max-width:820px){.col,.atalhos,.agenda,.compras{grid-column:1/-1}}
+main{padding:10px;display:grid;gap:10px;grid-template-columns:repeat(12,1fr)}
+@media(min-width:800px){main{height:100vh;height:100dvh}}
+section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;min-width:0;min-height:0;display:flex;flex-direction:column;grid-column:1/-1}
+@media(min-width:800px){
+  main{grid-template-rows:auto auto minmax(0,1fr)}
+  .tempo{grid-column:1/7;grid-row:1}.agenda{grid-column:7/13;grid-row:1}
+  .atalhos{grid-column:1/7;grid-row:2}
+  .tarefas{grid-column:1/7;grid-row:3;align-self:start}
+  .compras{grid-column:7/13;grid-row:2/4}
+}
+@media(max-width:799px){.compras ul{max-height:45vh}}
+h2{font-size:.95rem;margin:0 0 8px;font-weight:650;display:flex;align-items:center;justify-content:space-between;gap:8px}
+h2 small{font-weight:400;color:var(--muted)}
+.clic{cursor:pointer;text-align:left}
+.clic:hover{border-color:var(--accent)}
+.mais{color:var(--muted);font-size:1.2rem;line-height:1}
+.vazio{color:var(--muted);font-size:.9rem;margin:2px 0}
+ul{list-style:none;margin:0;padding:0}
+.x{border:0;background:transparent;color:var(--muted);font-size:1.05rem;border-radius:8px;width:30px;height:30px}
+.x:hover{color:var(--danger);background:#fff}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:600}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+form.add{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+form.add input{padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:0}
+form.add input[type=text]{flex:1 1 140px}
 
-/* Tempo (compacto) */
-.tempo-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.agora{display:flex;align-items:center;gap:10px}
-.agora .ico{font-size:2rem;line-height:1}
-.agora .temp{font-size:1.9rem;font-weight:700;letter-spacing:-.02em;line-height:1}
+/* Tempo */
+.tempo{background:var(--sky);border-color:#CFE0EE}
+.agora{display:flex;align-items:center;gap:12px}
+.agora .ico{font-size:2.6rem;line-height:1}
+.agora .temp{font-size:2.4rem;font-weight:700;letter-spacing:-.02em;line-height:1}
 .agora .desc{color:var(--muted);font-size:.85rem}
-.sensor{display:flex;gap:14px;font-size:.85rem;color:var(--muted)}
-.sensor b{display:block;font-size:1.1rem;color:var(--ink)}
-.dias{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
-.dia{background:rgba(255,255,255,.7);border-radius:10px;padding:6px 4px;text-align:center;font-size:.8rem}
-.dia .ico{font-size:1.2rem}
-.dia b{display:block}
-.dia small{color:var(--muted)}
-.local{font-size:.8rem;color:var(--muted);margin:0 0 6px;font-weight:400}
+.sensor{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:auto;padding-top:8px;font-size:.8rem;color:var(--muted)}
+.sensor b{display:block;font-size:1rem;color:var(--ink)}
+.dias{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.dia{background:var(--sky);border-radius:12px;padding:10px 6px;text-align:center;font-size:.9rem}
+.dia .ico{font-size:1.8rem}.dia b{display:block}.dia small{display:block;color:var(--muted)}
 
-/* Tarefas */
-.pessoas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-@media(max-width:560px){.pessoas{grid-template-columns:1fr}}
-.pessoa{border-radius:14px;padding:10px;background:var(--cor);border:1px solid rgba(0,0,0,.06);min-width:0}
-.pessoa .nome{width:100%;border:0;background:transparent;font-weight:700;font-size:1rem;padding:2px 4px;border-radius:6px}
-.pessoa .nome:hover,.pessoa .nome:focus{background:rgba(255,255,255,.7)}
-.pessoa .cont{font-size:.8rem;color:var(--muted);padding:0 4px 6px}
-.tar{display:flex;align-items:center;gap:6px;padding:5px 2px}
-.tar input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);flex:none}
-.tar label{flex:1;cursor:pointer;font-size:.92rem;overflow-wrap:anywhere}
-.tar.feito label{text-decoration:line-through;color:var(--muted)}
-.tar .x{width:26px;height:26px}
-.pessoa form{display:flex;gap:4px;margin-top:6px}
-.pessoa form input{flex:1;min-width:0;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
-.pessoa form button{border:0;background:var(--accent);color:#fff;border-radius:8px;width:34px;font-size:1.1rem}
+/* Agenda hoje */
+.ev{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;background:var(--accent-soft);margin-bottom:5px}
+.ev time{font-weight:650;min-width:52px;color:var(--accent)}
+.ev span{flex:1}
+#ag-lista{overflow:hidden}
 
 /* Atalhos */
-.grupo{margin:0 0 14px}
-.grupo h3{font-size:.9rem;color:var(--muted);margin:0 0 8px;font-weight:600}
-.lista-atalhos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.atalhos h2{margin-top:0}
+.atalhos h2.seg{margin-top:12px}
+.luzes-ico{display:flex;gap:8px;flex-wrap:wrap}
+.luz-ico{width:52px;height:52px;border-radius:14px;border:1px solid var(--line);background:#FAFCFB;font-size:1.5rem}
+.luz-ico[aria-pressed="true"]{background:var(--sun);border-color:#EBCF85}
+.exp{border:1px solid var(--line);background:#fff;border-radius:8px;width:32px;height:32px}
+.tab-atalhos{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:6px}
+.tab-atalhos th{width:96px;text-align:left;font-size:.95rem;font-weight:650;vertical-align:middle}
+.tab-atalhos th .exp{margin-left:4px;vertical-align:middle}
+.tab-atalhos td{text-align:center;vertical-align:middle}
+.cel-estore{display:flex;flex-direction:column;align-items:center;gap:4px}
+.cel-estore .nome{font-weight:600;text-transform:capitalize;font-size:.9rem}
+.cel-estore .bts{display:flex;gap:6px}
+.cel-estore button{width:44px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:1.05rem}
+.cel-estore button:hover{border-color:var(--accent)}
+.estore{display:flex;align-items:center;gap:6px;padding:4px 0}
+.estore .nome{flex:1;font-weight:600;text-transform:capitalize}
+.estore button{width:44px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:1.05rem}
+.estore button:hover,.luz-ico:hover,.luz:hover{border-color:var(--accent)}
+.lista-atalhos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .luz{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;border:1px solid var(--line);background:#FAFCFB;text-align:left}
-.luz .bolha{width:34px;height:34px;border-radius:50%;background:#E8EEEC;display:grid;place-items:center;font-size:1.1rem}
+.luz .bolha{width:38px;height:38px;border-radius:50%;background:#E8EEEC;display:grid;place-items:center;font-size:1.2rem}
 .luz[aria-pressed="true"]{background:var(--sun);border-color:#EBCF85;color:var(--sun-ink)}
-.luz[aria-pressed="true"] .bolha{background:#FFD76A}
-.luz small{display:block;color:inherit;opacity:.75}
-.estore{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#FAFCFB}
-.estore .nome{font-weight:600;margin-bottom:8px;display:block}
-.estore div{display:flex;gap:6px}
-.estore button{flex:1;padding:8px;border-radius:10px;border:1px solid var(--line);background:#fff}
-.estore button:hover,.luz:hover{border-color:var(--accent)}
-.estore-lista{display:grid;gap:8px}
-
-/* Agenda */
-.mes-barra{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-.mes-barra strong{text-transform:capitalize}
-.nav{border:1px solid var(--line);background:#fff;border-radius:8px;width:30px;height:30px}
-.grelha{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
-.grelha .sem{font-size:.72rem;color:var(--muted);padding:2px 0}
-.d{height:34px;border-radius:8px;border:1px solid transparent;background:#F7FAF9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:.82rem;padding:0}
-.d.fora{background:transparent;color:#B2BEC2}
-.d.hoje{border-color:var(--accent);font-weight:700}
-.d.sel{background:var(--accent);color:#fff}
-.d i{width:4px;height:4px;border-radius:50%;background:var(--accent);display:block}
-.d.sel i{background:#fff}
-.d:not(.i){visibility:visible}
-.eventos{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
-.eventos h3{margin:0 0 8px;font-size:.95rem}
-ul{list-style:none;margin:0;padding:0}
-.ev{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:var(--accent-soft);margin-bottom:6px}
-.ev time{font-weight:650;min-width:48px;color:var(--accent)}
-.ev span{flex:1}
-.vazio{color:var(--muted);font-size:.92rem;margin:4px 0 8px}
-.x{border:0;background:transparent;color:var(--muted);font-size:1.1rem;border-radius:8px;width:30px;height:30px}
-.x:hover{color:var(--danger);background:#fff}
-form.add{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-form.add input{padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:0}
-form.add input[type=text]{flex:1 1 150px}
-.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:600}
-.btn:hover{background:#276A66}
-.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.luz small{display:block;opacity:.75}
+.luz span:last-child{text-transform:capitalize}
 
 /* Compras */
-.item{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line)}
-.item input{width:20px;height:20px;accent-color:var(--accent)}
-.item label{flex:1;cursor:pointer}
+.compras ul{flex:1;overflow:auto;min-height:0}
+.item{display:flex;align-items:center;gap:8px;padding:2px 2px;border-bottom:1px solid var(--line)}
+.item input{width:18px;height:18px;accent-color:var(--accent)}
+.item label{flex:1;cursor:pointer;line-height:1.2}
 .item.feito label{text-decoration:line-through;color:var(--muted)}
-.rodape{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:var(--muted);font-size:.9rem}
+.item .x{width:26px;height:26px}
+.rodape{display:flex;justify-content:space-between;align-items:center;margin-top:6px;color:var(--muted);font-size:.85rem}
+.rodape .btn{padding:5px 10px}
 
-#mic{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:1.5rem;box-shadow:0 4px 14px rgba(30,43,51,.25);z-index:5}
+/* Tarefas */
+.pessoas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pessoa{border:1px solid rgba(0,0,0,.06);border-radius:14px;background:var(--cor);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px}
+.pessoa .nome{font-weight:700;font-size:1.05rem}
+.pessoa .num{font-size:2.1rem;font-weight:700;line-height:1}
+.pessoa .leg{color:var(--muted);font-size:.85rem}
+.pessoa:hover{border-color:var(--accent)}
+.nome-edit{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-weight:700;font-size:1.05rem;margin-bottom:8px}
+.tar{display:flex;align-items:center;gap:8px;padding:6px 2px;border-bottom:1px solid var(--line)}
+.tar input{width:20px;height:20px;accent-color:var(--accent)}
+.tar label{flex:1;cursor:pointer}
+.tar.feito label{text-decoration:line-through;color:var(--muted)}
+
+/* Calendário (modal) */
+.mes-barra{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.mes-barra strong{text-transform:capitalize}
+.nav{border:1px solid var(--line);background:#fff;border-radius:8px;width:34px;height:34px}
+.grelha{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.grelha .sem{font-size:.72rem;color:var(--muted)}
+.d{height:36px;border-radius:8px;border:1px solid transparent;background:#F7FAF9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0}
+.d.hoje{border-color:var(--accent);font-weight:700}
+.d.sel{background:var(--accent);color:#fff}
+.d i{width:4px;height:4px;border-radius:50%;background:var(--accent)}
+.d.sel i{background:#fff}
+.eventos{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.eventos h3{margin:0 0 6px;font-size:.95rem;text-transform:capitalize}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(30,43,51,.45);display:grid;place-items:center;z-index:20;padding:12px}
+.modal[hidden]{display:none}
+.caixa{background:#fff;border-radius:18px;width:min(720px,100%);max-height:100%;overflow:auto;padding:14px 16px}
+.caixa header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.caixa h3{margin:0;font-size:1.1rem}
+
+/* Voz, avisos, slideshow */
+#mic{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:1.5rem;box-shadow:0 4px 14px rgba(30,43,51,.25);z-index:30}
 #mic.on{background:var(--danger)}
-#aviso{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+#aviso{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:40}
 #aviso.on{opacity:1}
-@media(prefers-reduced-motion:reduce){#aviso{transition:none}}
+#show{position:fixed;inset:0;background:#000;z-index:50}
+#show[hidden]{display:none}
+#foto{width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .5s}
+#relogio{position:absolute;left:24px;bottom:20px;color:#fff;text-shadow:0 2px 8px #000;font-size:2.4rem;font-weight:600}
+#relogio small{display:block;font-size:1rem;font-weight:400;text-transform:capitalize}
+@media(prefers-reduced-motion:reduce){#aviso,#foto{transition:none}}
 </style>
 </head>
 <body>
 <main>
 
-<div class="col">
-
-<section class="tempo" aria-labelledby="t-tempo">
-  <h2 id="t-tempo" class="local">Tempo · <span id="local">A carregar…</span></h2>
-  <div class="tempo-topo">
-    <div class="agora">
-      <div class="ico" id="t-ico" aria-hidden="true">⛅</div>
-      <div><div class="temp" id="t-temp">--°</div><div class="desc" id="t-desc"></div></div>
-    </div>
-    <div class="sensor" id="sensores" aria-label="Sensores da casa">
-      <div>Interior<b id="s-int">--°C</b></div>
-      <div>Exterior (sensor)<b id="s-ext">--°C</b></div>
-    </div>
+<section class="tempo clic" id="c-tempo" role="button" tabindex="0" aria-label="Abrir previsão a 5 dias">
+  <h2><span>Tempo · <span id="local"></span></span><span class="mais">›</span></h2>
+  <div class="agora">
+    <div class="ico" id="t-ico" aria-hidden="true">⛅</div>
+    <div><div class="temp" id="t-temp">--°</div><div class="desc" id="t-desc">A carregar…</div></div>
   </div>
-  <div class="dias" id="dias"></div>
+  <div class="sensor"><div>Interior<b id="s-int">--°C</b></div><div>Exterior<b id="s-ext">--°C</b></div></div>
 </section>
 
-<section class="tarefas" aria-labelledby="t-tarefas">
-  <h2 id="t-tarefas">Tarefas</h2>
-  <div class="pessoas" id="pessoas"></div>
+<section class="agenda clic" id="c-agenda" role="button" tabindex="0" aria-label="Abrir calendário">
+  <h2><span>Hoje · <small id="ag-data"></small></span><span class="mais">›</span></h2>
+  <ul id="ag-lista"></ul>
 </section>
 
-</div>
-
-<section class="atalhos" aria-labelledby="t-atalhos">
-  <h2 id="t-atalhos">Atalhos</h2>
-  <div class="grupo"><h3>Luzes</h3><div class="lista-atalhos" id="luzes"></div></div>
-  <div class="grupo"><h3>Estores</h3><div class="estore-lista" id="estores"></div></div>
+<section class="atalhos">
+  <table class="tab-atalhos">
+    <tr id="linha-luzes"><th scope="row">Luzes <button class="exp" id="exp-luzes" aria-label="Expandir luzes">⤢</button></th></tr>
+    <tr id="linha-estores"><th scope="row">Estores</th></tr>
+  </table>
 </section>
 
-<section class="agenda" aria-labelledby="t-agenda">
-  <h2 id="t-agenda">Calendário</h2>
-  <div class="mes-barra">
-    <button class="nav" id="ant" aria-label="Mês anterior">‹</button>
-    <strong id="mes"></strong>
-    <button class="nav" id="seg" aria-label="Mês seguinte">›</button>
-  </div>
-  <div class="grelha" id="grelha"></div>
-  <div class="eventos">
-    <h3 id="dia-titulo"></h3>
-    <ul id="lista-ev"></ul>
-    <form class="add" id="form-ev">
-      <input type="text" id="ev-titulo" placeholder="Novo evento" aria-label="Título do evento" required maxlength="80">
-      <input type="time" id="ev-hora" aria-label="Hora">
-      <button class="btn" type="submit">Adicionar evento</button>
-    </form>
-  </div>
-</section>
-
-<section class="compras" aria-labelledby="t-compras">
-  <h2 id="t-compras">Lista de compras</h2>
+<section class="compras">
+  <h2>Lista de compras</h2>
   <ul id="lista-c"></ul>
-  <form class="add" id="form-c">
-    <input type="text" id="c-novo" placeholder="Adicionar item" aria-label="Novo item" required maxlength="60">
-    <button class="btn" type="submit">Adicionar</button>
-  </form>
+  <div id="c-form"></div>
   <div class="rodape"><span id="c-cont"></span><button class="btn sec" id="c-limpar" type="button">Limpar comprados</button></div>
 </section>
 
+<section class="tarefas">
+  <h2>Tarefas</h2>
+  <div class="pessoas" id="pessoas"></div>
+</section>
+
 </main>
+
+<div class="modal" id="modal" hidden>
+  <div class="caixa" role="dialog" aria-modal="true" aria-labelledby="m-titulo">
+    <header><h3 id="m-titulo"></h3><button class="x" id="m-fechar" aria-label="Fechar">✕</button></header>
+    <div id="m-corpo"></div>
+  </div>
+</div>
+
+<div id="show" hidden><img id="foto" alt=""><div id="relogio"></div></div>
 <button id="mic" type="button" aria-label="Falar um comando" title="Falar um comando">🎤</button>
 <div id="aviso" role="status" aria-live="polite"></div>
 
 <script type="module">
-/* ============ CONFIGURAÇÃO (edite aqui) ============ */
+/* ============ CONFIGURAÇÃO ============ */
 const LOCAL = { nome: "Viana do Castelo", lat: 41.69, lon: -8.83 };
-
-/* Os ids têm de coincidir com os do config.json do servidor, onde ficam os URLs de cada ação. */
+/* Os ids têm de coincidir com os do config.json do servidor. */
 const LUZES = [
-  { id:"l1", nome:"Sala",      icone:"💡", ligar:"", desligar:"" },
-  { id:"l2", nome:"Cozinha",   icone:"💡", ligar:"", desligar:"" },
-  { id:"l3", nome:"Quarto",    icone:"🛏️", ligar:"", desligar:"" },
-  { id:"l4", nome:"Exterior",  icone:"🏡", ligar:"", desligar:"" }
+  { id:"l1", nome:"Sala",     icone:"🛋️" },
+  { id:"l2", nome:"Cozinha",  icone:"🍳" },
+  { id:"l3", nome:"Quarto",   icone:"🛏️" },
+  { id:"l4", nome:"Exterior", icone:"🏡" }
 ];
-const ESTORES = [
-  { id:"e1", nome:"Sala",   abrir:"", fechar:"" },
-  //{ id:"e2", nome:"Quarto", abrir:"", fechar:"" }
-];
-/* =================================================== */
+const ESTORES = [ { id:"e1", nome:"Sala" }, { id:"e2", nome:"Quarto" } ];
+const INATIVO_MS = 5*60*1000;   // inatividade até abrir o slideshow
+const FOTO_MS = 10000;          // tempo de cada foto
+/* ====================================== */
 
 const $ = s => document.querySelector(s);
+const el = (t,c,x) => { const e=document.createElement(t); if(c) e.className=c; if(x!==undefined) e.textContent=x; return e; };
 const aviso = (txt, ms=2200) => { const a=$("#aviso"); a.textContent=txt; a.classList.add("on"); clearTimeout(aviso.t); aviso.t=setTimeout(()=>a.classList.remove("on"),ms); };
 const EU = Math.random().toString(36).slice(2);
 let DADOS = {};
@@ -211,49 +215,69 @@ const ler = (k,def) => DADOS[k] ?? def;
 const pad = n => String(n).padStart(2,"0");
 const chave = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const novoId = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const ordenar = l => l.sort((a,b)=>(a.hora||"").localeCompare(b.hora||""));
 
-/* ---------- Tempo (Open-Meteo, gratuito e sem chave) ---------- */
-const WMO = (c) => {
-  if(c===0) return ["☀️","Céu limpo"];
-  if(c<=2) return ["🌤️","Pouco nublado"];
-  if(c===3) return ["☁️","Nublado"];
-  if(c===45||c===48) return ["🌫️","Nevoeiro"];
-  if(c>=51&&c<=57) return ["🌦️","Chuvisco"];
-  if(c>=61&&c<=67) return ["🌧️","Chuva"];
-  if(c>=71&&c<=77) return ["❄️","Neve"];
-  if(c>=80&&c<=82) return ["🌦️","Aguaceiros"];
-  if(c>=95) return ["⛈️","Trovoada"];
-  return ["⛅","Variável"];
-};
+/* ---------- Modal ---------- */
+let modalFn = null;
+const corpo = $("#m-corpo");
+function abrirModal(titulo, fn){ $("#m-titulo").textContent=titulo; modalFn=fn; $("#modal").hidden=false; fn(corpo); }
+function fecharModal(){ $("#modal").hidden=true; modalFn=null; corpo.textContent=""; }
+const refrescarModal = () => { if(modalFn) modalFn(corpo); };
+$("#m-fechar").onclick = fecharModal;
+$("#modal").onclick = e => { if(e.target.id==="modal") fecharModal(); };
+document.addEventListener("keydown", e => { if(e.key==="Escape") fecharModal(); });
+function abrirComTecla(id, fn){ const n=$(id); n.onclick=fn; n.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); fn(); } }; }
+
+function formAdd(ph, label, fn, comHora){
+  const f=el("form","add");
+  const t=el("input"); t.type="text"; t.placeholder=ph; t.maxLength=80; t.required=true; t.setAttribute("aria-label",label);
+  let h=null; if(comHora){ h=el("input"); h.type="time"; h.setAttribute("aria-label","Hora"); }
+  const b=el("button","btn","Adicionar");
+  f.append(...[t,h,b].filter(Boolean));
+  f.onsubmit=ev=>{ ev.preventDefault(); const v=t.value.trim(); if(!v) return; fn(v,h?h.value:""); t.value=""; if(h) h.value=""; };
+  return f;
+}
+
+/* ---------- Tempo ---------- */
+const WMO = c => c===0?["☀️","Céu limpo"]:c<=2?["🌤️","Pouco nublado"]:c===3?["☁️","Nublado"]:(c===45||c===48)?["🌫️","Nevoeiro"]:
+  (c>=51&&c<=57)?["🌦️","Chuvisco"]:(c>=61&&c<=67)?["🌧️","Chuva"]:(c>=71&&c<=77)?["❄️","Neve"]:(c>=80&&c<=82)?["🌦️","Aguaceiros"]:c>=95?["⛈️","Trovoada"]:["⛅","Variável"];
+let meteo = null;
 async function carregarTempo(){
-  $("#local").textContent = LOCAL.nome;
   const url = "https://api.open-meteo.com/v1/forecast?latitude="+LOCAL.lat+"&longitude="+LOCAL.lon+
     "&current=temperature_2m,apparent_temperature,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=5";
   try{
-    const r = await fetch(url); if(!r.ok) throw new Error();
-    const j = await r.json();
-    const [ico,desc] = WMO(j.current.weather_code);
-    $("#t-ico").textContent = ico;
-    $("#t-temp").textContent = Math.round(j.current.temperature_2m)+"°C";
-    $("#t-desc").textContent = desc+" · sensação "+Math.round(j.current.apparent_temperature)+"°";
-    const box = $("#dias"); box.textContent="";
-    j.daily.time.forEach((t,i)=>{
-      const d = new Date(t+"T12:00");
-      const nome = i===0 ? "Hoje" : d.toLocaleDateString("pt-PT",{weekday:"short"}).replace(".","");
-      const el = document.createElement("div"); el.className="dia";
-      const b=document.createElement("b"); b.textContent=nome;
-      const ic=document.createElement("div"); ic.className="ico"; ic.textContent=WMO(j.daily.weather_code[i])[0];
-      const t2=document.createElement("div"); t2.textContent=Math.round(j.daily.temperature_2m_max[i])+"° / "+Math.round(j.daily.temperature_2m_min[i])+"°";
-      const ch=document.createElement("small"); ch.textContent="💧 "+(j.daily.precipitation_probability_max[i]??0)+"%";
-      el.append(b,ic,t2,ch); box.append(el);
-    });
-  }catch(e){
-    $("#t-desc").textContent = "Sem ligação ao serviço de meteorologia. Verifique a internet.";
-  }
+    const j = await (await fetch(url)).json();
+    meteo = { t:j.current.temperature_2m, sens:j.current.apparent_temperature, cod:j.current.weather_code,
+      dias:j.daily.time.map((d,i)=>({ data:d, cod:j.daily.weather_code[i], max:Math.round(j.daily.temperature_2m_max[i]), min:Math.round(j.daily.temperature_2m_min[i]), chuva:j.daily.precipitation_probability_max[i]??0 })) };
+  }catch(e){ if(!meteo){ $("#t-desc").textContent="Sem ligação ao serviço de meteorologia."; return; } }
+  desenharTempo(); refrescarModal();
 }
+function desenharTempo(){
+  $("#local").textContent = LOCAL.nome;
+  if(!meteo) return;
+  const [ico,desc]=WMO(meteo.cod), d=meteo.dias[0];
+  $("#t-ico").textContent=ico; $("#t-temp").textContent=Math.round(meteo.t)+"°C";
+  $("#t-desc").textContent=desc+" · máx "+d.max+"° / mín "+d.min+"° · 💧 "+d.chuva+"%";
+}
+function modalTempo(c){
+  c.textContent=""; const g=el("div","dias");
+  (meteo?meteo.dias:[]).forEach((d,i)=>{
+    const x=el("div","dia"), w=new Date(d.data+"T12:00");
+    x.append(el("b","",i===0?"Hoje":w.toLocaleDateString("pt-PT",{weekday:"short"}).replace(".","")), el("div","ico",WMO(d.cod)[0]),
+      el("div","",d.max+"° / "+d.min+"°"), el("small","",WMO(d.cod)[1]), el("small","","💧 "+d.chuva+"%"));
+    g.append(x);
+  });
+  if(!meteo) g.append(el("p","vazio","Sem dados do tempo."));
+  c.append(g);
+}
+abrirComTecla("#c-tempo", ()=>abrirModal("Previsão · "+LOCAL.nome, modalTempo));
 carregarTempo(); setInterval(carregarTempo, 30*60*1000);
+window.definirSensores = v => {
+  if(typeof v.interior==="number") $("#s-int").textContent=v.interior.toFixed(1)+"°C";
+  if(typeof v.exterior==="number") $("#s-ext").textContent=v.exterior.toFixed(1)+"°C";
+};
 
-/* ---------- Atalhos ---------- */
+/* ---------- Luzes e estores ---------- */
 async function disp(id, acao){
   try{
     const r = await fetch("/api/dispositivo",{method:"POST",headers:{"Content-Type":"application/json","X-Cliente":EU},body:JSON.stringify({id,acao})});
@@ -262,158 +286,131 @@ async function disp(id, acao){
   }catch(e){ aviso("Não foi possível contactar o dispositivo."); }
 }
 const estadoLuzes = ler("luzes",{});
+function alternarLuz(l,on){ estadoLuzes[l.id]=!on; desenharLuzes(); refrescarModal(); disp(l.id,on?"desligar":"ligar"); }
 function desenharLuzes(){
-  const box=$("#luzes"); box.textContent="";
+  const lin=$("#linha-luzes"); lin.querySelectorAll("td").forEach(c=>c.remove());
   LUZES.forEach(l=>{
-    const on = !!estadoLuzes[l.id];
-    const b=document.createElement("button"); b.className="luz"; b.setAttribute("aria-pressed",on);
-    const bo=document.createElement("span"); bo.className="bolha"; bo.textContent=l.icone;
-    const tx=document.createElement("span"); tx.textContent=l.nome;
-    const sm=document.createElement("small"); sm.textContent=on?"Ligada":"Desligada"; tx.append(sm);
-    b.append(bo,tx);
-    b.onclick=()=>{ estadoLuzes[l.id]=!on; desenharLuzes(); disp(l.id, on?"desligar":"ligar"); };
-    box.append(b);
+    const on=!!estadoLuzes[l.id], b=el("button","luz-ico",l.icone);
+    b.setAttribute("aria-pressed",on); b.setAttribute("aria-label","Luz "+l.nome+(on?", ligada":", desligada")); b.title=l.nome;
+    b.onclick=()=>alternarLuz(l,on); const td=el("td"); td.append(b); lin.append(td);
   });
 }
+function modalLuzes(c){
+  c.textContent=""; const g=el("div","lista-atalhos");
+  LUZES.forEach(l=>{
+    const on=!!estadoLuzes[l.id], b=el("button","luz"); b.setAttribute("aria-pressed",on);
+    const tx=el("span","",l.nome); tx.append(el("small","",on?"Ligada":"Desligada"));
+    b.append(el("span","bolha",l.icone),tx); b.onclick=()=>alternarLuz(l,on); g.append(b);
+  });
+  c.append(g);
+}
+$("#exp-luzes").onclick = () => abrirModal("Luzes", modalLuzes);
 function desenharEstores(){
-  const box=$("#estores"); box.textContent="";
+  const lin=$("#linha-estores"); lin.querySelectorAll("td").forEach(c=>c.remove());
+  const span=Math.max(1,Math.floor(LUZES.length/ESTORES.length));
   ESTORES.forEach(e=>{
-    const w=document.createElement("div"); w.className="estore";
-    const n=document.createElement("span"); n.className="nome"; n.textContent=e.nome;
-    const row=document.createElement("div");
-    const a=document.createElement("button"); a.textContent="⬆ Abrir"; a.onclick=()=>disp(e.id,"abrir");
-    const f=document.createElement("button"); f.textContent="⬇ Fechar"; f.onclick=()=>disp(e.id,"fechar");
-    row.append(a,f); w.append(n,row); box.append(w);
+    const td=el("td"), c=el("div","cel-estore"), bts=el("div","bts"), a=el("button","","⬆"), f=el("button","","⬇");
+    td.colSpan=span;
+    a.setAttribute("aria-label","Abrir estore "+e.nome); f.setAttribute("aria-label","Fechar estore "+e.nome);
+    a.onclick=()=>disp(e.id,"abrir"); f.onclick=()=>disp(e.id,"fechar");
+    bts.append(a,f); c.append(el("span","nome",e.nome),bts); td.append(c); lin.append(td);
   });
 }
-desenharLuzes(); desenharEstores();
 
 /* ---------- Calendário ---------- */
 let eventos = ler("eventos",[]);
 let vista = new Date(); vista.setDate(1);
 let sel = chave(new Date());
 const SEM = ["seg","ter","qua","qui","sex","sáb","dom"];
-
-function desenharCalendario(){
-  $("#mes").textContent = vista.toLocaleDateString("pt-PT",{month:"long",year:"numeric"});
-  const g=$("#grelha"); g.textContent="";
-  SEM.forEach(s=>{ const h=document.createElement("div"); h.className="sem"; h.textContent=s; g.append(h); });
-  const ano=vista.getFullYear(), mes=vista.getMonth();
-  const offset=(new Date(ano,mes,1).getDay()+6)%7;
-  const total=new Date(ano,mes+1,0).getDate();
-  const hoje=chave(new Date());
-  for(let i=0;i<offset;i++){ const v=document.createElement("div"); g.append(v); }
-  for(let dia=1;dia<=total;dia++){
-    const k=ano+"-"+pad(mes+1)+"-"+pad(dia);
-    const b=document.createElement("button"); b.type="button";
-    b.className="d"+(k===hoje?" hoje":"")+(k===sel?" sel":"");
-    b.textContent=dia;
-    if(eventos.some(e=>e.data===k)) b.append(document.createElement("i"));
-    b.onclick=()=>{ sel=k; desenharCalendario(); desenharEventos(); };
-    g.append(b);
+function desenharAgendaHoje(){
+  $("#ag-data").textContent = new Date().toLocaleDateString("pt-PT",{weekday:"long",day:"numeric",month:"long"});
+  const ul=$("#ag-lista"); ul.textContent="";
+  const l=ordenar(eventos.filter(e=>e.data===chave(new Date())));
+  if(!l.length) ul.append(el("p","vazio","Sem eventos hoje."));
+  l.slice(0,4).forEach(e=>{ const li=el("li","ev"); li.append(el("time","",e.hora||"Dia todo"),el("span","",e.titulo)); ul.append(li); });
+  if(l.length>4) ul.append(el("p","vazio","+"+(l.length-4)+" mais"));
+}
+function modalCal(c){
+  c.textContent="";
+  const barra=el("div","mes-barra"), ant=el("button","nav","‹"), seg=el("button","nav","›");
+  ant.setAttribute("aria-label","Mês anterior"); seg.setAttribute("aria-label","Mês seguinte");
+  ant.onclick=()=>{ vista.setMonth(vista.getMonth()-1); modalCal(c); };
+  seg.onclick=()=>{ vista.setMonth(vista.getMonth()+1); modalCal(c); };
+  barra.append(ant, el("strong","",vista.toLocaleDateString("pt-PT",{month:"long",year:"numeric"})), seg);
+  const g=el("div","grelha"); SEM.forEach(s=>g.append(el("div","sem",s)));
+  const ano=vista.getFullYear(), mes=vista.getMonth(), hoje=chave(new Date());
+  for(let i=0;i<(new Date(ano,mes,1).getDay()+6)%7;i++) g.append(el("div"));
+  for(let dia=1;dia<=new Date(ano,mes+1,0).getDate();dia++){
+    const k=ano+"-"+pad(mes+1)+"-"+pad(dia), b=el("button","d"+(k===hoje?" hoje":"")+(k===sel?" sel":""),String(dia));
+    if(eventos.some(e=>e.data===k)) b.append(el("i"));
+    b.onclick=()=>{ sel=k; modalCal(c); }; g.append(b);
   }
-}
-function desenharEventos(){
-  const d=new Date(sel+"T12:00");
-  $("#dia-titulo").textContent = d.toLocaleDateString("pt-PT",{weekday:"long",day:"numeric",month:"long"});
-  const ul=$("#lista-ev"); ul.textContent="";
-  const lista=eventos.filter(e=>e.data===sel).sort((a,b)=>(a.hora||"99").localeCompare(b.hora||"99"));
-  if(!lista.length){ const p=document.createElement("p"); p.className="vazio"; p.textContent="Sem eventos neste dia."; ul.append(p); }
-  lista.forEach(e=>{
-    const li=document.createElement("li"); li.className="ev";
-    const t=document.createElement("time"); t.textContent=e.hora||"Dia todo";
-    const s=document.createElement("span"); s.textContent=e.titulo;
-    const x=document.createElement("button"); x.className="x"; x.setAttribute("aria-label","Apagar evento"); x.textContent="✕";
-    x.onclick=()=>{ eventos=eventos.filter(v=>v.id!==e.id); guardar("eventos",eventos); desenharCalendario(); desenharEventos(); };
-    li.append(t,s,x); ul.append(li);
+  const ev=el("div","eventos"), ul=el("ul");
+  ev.append(el("h3","",new Date(sel+"T12:00").toLocaleDateString("pt-PT",{weekday:"long",day:"numeric",month:"long"})));
+  const l=ordenar(eventos.filter(e=>e.data===sel));
+  if(!l.length) ul.append(el("p","vazio","Sem eventos neste dia."));
+  l.forEach(e=>{
+    const li=el("li","ev"), x=el("button","x","✕"); x.setAttribute("aria-label","Apagar evento");
+    x.onclick=()=>{ eventos=eventos.filter(v=>v.id!==e.id); guardar("eventos",eventos); desenharAgendaHoje(); modalCal(c); };
+    li.append(el("time","",e.hora||"Dia todo"),el("span","",e.titulo),x); ul.append(li);
   });
+  ev.append(ul, formAdd("Novo evento","Título do evento",(t,h)=>{
+    eventos.push({id:novoId(),titulo:t,data:sel,hora:h}); guardar("eventos",eventos); desenharAgendaHoje(); modalCal(c); aviso("Evento adicionado.");
+  },true));
+  c.append(barra,g,ev);
 }
-$("#ant").onclick=()=>{ vista.setMonth(vista.getMonth()-1); desenharCalendario(); };
-$("#seg").onclick=()=>{ vista.setMonth(vista.getMonth()+1); desenharCalendario(); };
-$("#form-ev").onsubmit=ev=>{
-  ev.preventDefault();
-  const titulo=$("#ev-titulo").value.trim(); if(!titulo) return;
-  eventos.push({id:novoId(),titulo,data:sel,hora:$("#ev-hora").value});
-  guardar("eventos",eventos);
-  $("#ev-titulo").value=""; $("#ev-hora").value="";
-  desenharCalendario(); desenharEventos(); aviso("Evento adicionado.");
-};
-desenharCalendario(); desenharEventos();
+abrirComTecla("#c-agenda", ()=>{ sel=chave(new Date()); vista=new Date(); vista.setDate(1); abrirModal("Calendário", modalCal); });
 
 /* ---------- Lista de compras ---------- */
 let compras = ler("compras",[]);
 function desenharCompras(){
   const ul=$("#lista-c"); ul.textContent="";
-  if(!compras.length){ const p=document.createElement("p"); p.className="vazio"; p.textContent="A lista está vazia. Adicione o primeiro item."; ul.append(p); }
+  if(!compras.length) ul.append(el("p","vazio","A lista está vazia."));
   compras.forEach(c=>{
-    const li=document.createElement("li"); li.className="item"+(c.feito?" feito":"");
-    const cb=document.createElement("input"); cb.type="checkbox"; cb.id="c-"+c.id; cb.checked=c.feito;
+    const li=el("li","item"+(c.feito?" feito":"")), cb=el("input"), lb=el("label","",c.nome), x=el("button","x","✕");
+    cb.type="checkbox"; cb.id="c-"+c.id; cb.checked=c.feito; lb.htmlFor=cb.id; x.setAttribute("aria-label","Apagar "+c.nome);
     cb.onchange=()=>{ c.feito=cb.checked; guardar("compras",compras); desenharCompras(); };
-    const lb=document.createElement("label"); lb.htmlFor=cb.id; lb.textContent=c.nome;
-    const x=document.createElement("button"); x.className="x"; x.setAttribute("aria-label","Apagar "+c.nome); x.textContent="✕";
     x.onclick=()=>{ compras=compras.filter(v=>v.id!==c.id); guardar("compras",compras); desenharCompras(); };
     li.append(cb,lb,x); ul.append(li);
   });
   const falta=compras.filter(c=>!c.feito).length;
-  $("#c-cont").textContent = falta+(falta===1?" item por comprar":" itens por comprar");
+  $("#c-cont").textContent=falta+(falta===1?" item por comprar":" itens por comprar");
 }
-$("#form-c").onsubmit=ev=>{
-  ev.preventDefault();
-  const nome=$("#c-novo").value.trim(); if(!nome) return;
-  compras.push({id:novoId(),nome,feito:false});
-  guardar("compras",compras); $("#c-novo").value=""; desenharCompras();
-};
+$("#c-form").append(formAdd("Adicionar item","Novo item",t=>{ compras.push({id:novoId(),nome:t,feito:false}); guardar("compras",compras); desenharCompras(); }));
 $("#c-limpar").onclick=()=>{ compras=compras.filter(c=>!c.feito); guardar("compras",compras); desenharCompras(); };
-desenharCompras();
 
-/* ---------- Tarefas por pessoa ---------- */
+/* ---------- Tarefas ---------- */
 const CORES = ["#E4F2E8","#E3EDF9","#FBEBDD"];
-let pessoas = ler("pessoas",[
-  {id:"p1",nome:"Pessoa 1"},{id:"p2",nome:"Pessoa 2"},{id:"p3",nome:"Pessoa 3"}
-]);
+let pessoas = ler("pessoas",[{id:"p1",nome:"Pessoa 1"},{id:"p2",nome:"Pessoa 2"},{id:"p3",nome:"Pessoa 3"}]);
 let tarefas = ler("tarefas",[]);
 function desenharTarefas(){
   const box=$("#pessoas"); box.textContent="";
   pessoas.forEach((p,i)=>{
-    const col=document.createElement("div"); col.className="pessoa"; col.style.setProperty("--cor",CORES[i%CORES.length]);
-    const nome=document.createElement("input"); nome.className="nome"; nome.value=p.nome; nome.maxLength=20;
-    nome.setAttribute("aria-label","Nome da pessoa "+(i+1));
-    nome.onchange=()=>{ p.nome=nome.value.trim()||("Pessoa "+(i+1)); guardar("pessoas",pessoas); desenharTarefas(); };
-    const minhas=tarefas.filter(t=>t.pessoa===p.id);
-    const falta=minhas.filter(t=>!t.feito).length;
-    const cont=document.createElement("div"); cont.className="cont";
-    cont.textContent = minhas.length ? falta+(falta===1?" por fazer":" por fazer") : "Sem tarefas";
-    col.append(nome,cont);
-    const ul=document.createElement("ul");
-    minhas.forEach(t=>{
-      const li=document.createElement("li"); li.className="tar"+(t.feito?" feito":"");
-      const cb=document.createElement("input"); cb.type="checkbox"; cb.id="t-"+t.id; cb.checked=t.feito;
-      cb.onchange=()=>{ t.feito=cb.checked; guardar("tarefas",tarefas); desenharTarefas(); };
-      const lb=document.createElement("label"); lb.htmlFor=cb.id; lb.textContent=t.texto;
-      const x=document.createElement("button"); x.className="x"; x.setAttribute("aria-label","Apagar tarefa"); x.textContent="✕";
-      x.onclick=()=>{ tarefas=tarefas.filter(v=>v.id!==t.id); guardar("tarefas",tarefas); desenharTarefas(); };
-      li.append(cb,lb,x); ul.append(li);
-    });
-    col.append(ul);
-    const f=document.createElement("form");
-    const inp=document.createElement("input"); inp.placeholder="Nova tarefa"; inp.maxLength=80; inp.required=true;
-    inp.setAttribute("aria-label","Nova tarefa para "+p.nome);
-    const bt=document.createElement("button"); bt.type="submit"; bt.textContent="+"; bt.setAttribute("aria-label","Adicionar tarefa");
-    f.append(inp,bt);
-    f.onsubmit=ev=>{ ev.preventDefault(); const texto=inp.value.trim(); if(!texto) return;
-      tarefas.push({id:novoId(),pessoa:p.id,texto,feito:false}); guardar("tarefas",tarefas); desenharTarefas(); };
-    col.append(f); box.append(col);
+    const falta=tarefas.filter(t=>t.pessoa===p.id&&!t.feito).length, b=el("button","pessoa");
+    b.style.setProperty("--cor",CORES[i%CORES.length]);
+    b.append(el("span","nome",p.nome),el("span","num",String(falta)),el("span","leg","por fazer"));
+    b.onclick=()=>abrirModal("Tarefas",c=>modalTarefas(c,p.id)); box.append(b);
   });
 }
-desenharTarefas();
-
-/* ---------- Sensores (para ligar mais tarde) ---------- */
-/* Chame definirSensores({interior:21.4, exterior:13.2}) quando tiver dados reais,
-   por exemplo a partir de um endpoint do seu servidor ou do Home Assistant. */
-function definirSensores(v){
-  if(typeof v.interior==="number") $("#s-int").textContent=v.interior.toFixed(1)+"°C";
-  if(typeof v.exterior==="number") $("#s-ext").textContent=v.exterior.toFixed(1)+"°C";
+function modalTarefas(c,pid){
+  c.textContent=""; const p=pessoas.find(x=>x.id===pid); if(!p) return;
+  const nome=el("input","nome-edit"); nome.value=p.nome; nome.maxLength=20; nome.setAttribute("aria-label","Nome");
+  nome.onchange=()=>{ p.nome=nome.value.trim()||"Pessoa"; guardar("pessoas",pessoas); desenharTarefas(); };
+  const ul=el("ul"), minhas=tarefas.filter(t=>t.pessoa===pid);
+  if(!minhas.length) ul.append(el("p","vazio","Sem tarefas."));
+  minhas.forEach(t=>{
+    const li=el("li","tar"+(t.feito?" feito":"")), cb=el("input"), lb=el("label","",t.texto), x=el("button","x","✕");
+    cb.type="checkbox"; cb.id="t-"+t.id; cb.checked=t.feito; lb.htmlFor=cb.id; x.setAttribute("aria-label","Apagar tarefa");
+    cb.onchange=()=>{ t.feito=cb.checked; guardar("tarefas",tarefas); desenharTarefas(); modalTarefas(c,pid); };
+    x.onclick=()=>{ tarefas=tarefas.filter(v=>v.id!==t.id); guardar("tarefas",tarefas); desenharTarefas(); modalTarefas(c,pid); };
+    li.append(cb,lb,x); ul.append(li);
+  });
+  c.append(nome,ul,formAdd("Nova tarefa","Nova tarefa",t=>{ tarefas.push({id:novoId(),pessoa:pid,texto:t,feito:false}); guardar("tarefas",tarefas); desenharTarefas(); modalTarefas(c,pid); }));
 }
+
+function desenharTudo(){ desenharTempo(); desenharAgendaHoje(); desenharLuzes(); desenharEstores(); desenharCompras(); desenharTarefas(); refrescarModal(); }
+desenharTudo();
+setInterval(desenharAgendaHoje, 60000);
 
 /* ---------- Voz ---------- */
 const mic = $("#mic"); let gravador=null, pedacos=[], limite=null;
@@ -446,7 +443,7 @@ async function recarregar(){
   eventos=DADOS.eventos||[]; compras=DADOS.compras||[]; tarefas=DADOS.tarefas||[];
   if(DADOS.pessoas) pessoas=DADOS.pessoas;
   Object.keys(estadoLuzes).forEach(k=>delete estadoLuzes[k]); Object.assign(estadoLuzes,DADOS.luzes||{});
-  desenharCalendario(); desenharEventos(); desenharCompras(); desenharTarefas(); desenharLuzes();
+  desenharTudo();
 }
 function ligarWS(){
   const ws = new WebSocket((location.protocol==="https:"?"wss://":"ws://")+location.host+"/ws");
@@ -454,6 +451,30 @@ function ligarWS(){
   ws.onclose = () => setTimeout(ligarWS, 3000);
 }
 if(location.protocol.startsWith("http")) ligarWS();
+
+/* ---------- Slideshow após inatividade ---------- */
+let fotos=[], iFoto=0, timerFoto=null, timerInativo=null;
+function relogio(){
+  const d=new Date(), r=$("#relogio"); r.textContent=pad(d.getHours())+":"+pad(d.getMinutes());
+  r.append(el("small","",d.toLocaleDateString("pt-PT",{weekday:"long",day:"numeric",month:"long"})));
+}
+function mostrarFoto(){
+  const f=$("#foto"); f.style.opacity=0; relogio();
+  setTimeout(()=>{ f.src="/fotos/"+encodeURIComponent(fotos[iFoto%fotos.length]); iFoto++; },500);
+}
+$("#foto").onload = () => { $("#foto").style.opacity=1; };
+async function abrirShow(){
+  if(gravador) return atividade();
+  try{ fotos = await (await fetch("/api/fotos")).json(); }catch(e){ fotos=[]; }
+  if(!fotos.length) return;
+  iFoto = Math.floor(Math.random()*fotos.length);
+  $("#show").hidden=false; mostrarFoto(); timerFoto=setInterval(mostrarFoto,FOTO_MS);
+}
+function fecharShow(){ $("#show").hidden=true; clearInterval(timerFoto); $("#foto").style.opacity=0; }
+function atividade(){ clearTimeout(timerInativo); timerInativo=setTimeout(abrirShow,INATIVO_MS); }
+$("#show").onclick = () => { fecharShow(); atividade(); };
+["pointerdown","keydown","touchstart"].forEach(ev=>document.addEventListener(ev,atividade,{passive:true}));
+atividade();
 </script>
 </body>
 </html>

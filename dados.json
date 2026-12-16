@@ -11,27 +11,28 @@
    "pessoa": "p1",
    "texto": "Levar o lixo",
    "feito": false
+  },
+  {
+   "id": "mxqqr5lxyqar",
+   "pessoa": "p2",
+   "texto": "CGA",
+   "feito": false
   }
  ],
  "compras": [
   {
-   "id": "mxjk91rnljlm",
+   "id": "7ac03d2e",
    "nome": "arroz",
    "feito": false
   },
   {
-   "id": "mxjksq98lw34",
-   "nome": "batats",
+   "id": "039327c7",
+   "nome": "cebolas",
    "feito": false
   },
   {
-   "id": "mxjkssss3gj8",
-   "nome": "cebnolas",
-   "feito": false
-  },
-  {
-   "id": "a62634ff",
-   "nome": "seriais",
+   "id": "00c1ae91",
+   "nome": "manteiga",
    "feito": false
   }
  ],
@@ -56,7 +57,7 @@
   }
  ],
  "luzes": {
-  "l1": false,
+  "l1": true,
   "l3": true
  },
  "pessoas": [

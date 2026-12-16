@@ -9,10 +9,11 @@ from typing import Any
 import httpx
 from fastapi import Body, FastAPI, Header, HTTPException, UploadFile, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 BASE = Path(__file__).parent
 CHAVES = {"eventos", "compras", "pessoas", "tarefas", "luzes"}
-PESSOAS = [{"id": "p1", "nome": "Paulo"}, {"id": "p2", "nome": "Beta"}, {"id": "p3", "nome": "Rita"}]
+PESSOAS = [{"id": "p1", "nome": "Pessoa 1"}, {"id": "p2", "nome": "Pessoa 2"}, {"id": "p3", "nome": "Pessoa 3"}]
 ACOES = {"ligar": "luzes", "desligar": "luzes", "abrir": "estores", "fechar": "estores"}
 
 
@@ -26,6 +27,9 @@ def ler_json(nome, padrao):
 DADOS = ler_json("dados.json", {})
 CONFIG = ler_json("config.json", {"luzes": [], "estores": []})
 app = FastAPI()
+FOTOS = BASE / "fotos"
+FOTOS.mkdir(exist_ok=True)
+app.mount("/fotos", StaticFiles(directory=FOTOS), name="fotos")
 ligados: set[WebSocket] = set()
 
 
@@ -145,8 +149,10 @@ async def interpretar(texto):
     t, n = texto.strip(), norm(texto.strip())
     limpar = " .,!?"
 
-    # "adiciona leite à lista de compras"
-    m = re.search(r"\b(?:adicion|acrescent|junt|coloc|met|poe)\w*\s+(.+?)\s+(?:a|na|da|para)\s+(?:a\s+)?lista\b", n)
+    # "adiciona leite à lista de compras" ou "adiciona à lista de compras leite"
+    verbo = r"\b(?:adicion|acrescent|junt|coloc|met|poe)\w*"
+    lista = r"(?:a|na|no|da|do|para|em|ao|as|nas)\s+(?:a\s+|as\s+)?(?:lista|compras)(?:\s+d[eoa]s?\s+compras)?"
+    m = re.search(verbo + r"\s+(.+?)\s+" + lista, n) or re.search(verbo + r"\s+" + lista + r"\W*(.+)", n)
     if m:
         item = t[m.start(1):m.end(1)].strip(limpar)
         await definir("compras", DADOS.get("compras", []) + [{"id": uuid.uuid4().hex[:8], "nome": item, "feito": False}])
@@ -277,6 +283,11 @@ async def voz(audio: UploadFile):
     if not texto:
         return {"texto": "", "resposta": "Não percebi. Tente outra vez."}
     return {"texto": texto, "resposta": await interpretar(texto)}
+
+
+@app.get("/api/fotos")
+def fotos():
+    return sorted(f.name for f in FOTOS.iterdir() if f.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".gif"})
 
 
 @app.websocket("/ws")

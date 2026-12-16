@@ -1,13 +1,13 @@
 {
   "whisper_modelo": "small",
   "luzes": [
-    {"id": "l1", "nome": "sala",     "ligar": "", "desligar": ""},
-    {"id": "l2", "nome": "cozinha",  "ligar": "", "desligar": ""},
-    {"id": "l3", "nome": "quarto",   "ligar": "", "desligar": ""},
-    {"id": "l4", "nome": "exterior", "ligar": "", "desligar": ""}
+    {"id": "l1", "nome": "sala",     "ligar": "http://192.168.1.251/relay/0?turn=on", "desligar": "http://192.168.1.251/relay/0?turn=off"},
+    {"id": "l2", "nome": "cozinha",  "ligar": "http://192.168.1.251/relay/1?turn=on", "desligar": "http://192.168.1.251/relay/1?turn=off"},
+    {"id": "l3", "nome": "quarto",   "ligar": "http://192.168.1.251/relay/2?turn=on", "desligar": "http://192.168.1.251/relay/2?turn=off"},
+    {"id": "l4", "nome": "exterior", "ligar": "http://192.168.1.251/relay/3?turn=on", "desligar": "http://192.168.1.251/relay/3?turn=off"}
   ],
   "estores": [
-    {"id": "e1", "nome": "sala",   "abrir": "", "fechar": ""},
-    {"id": "e2", "nome": "quarto", "abrir": "", "fechar": ""}
+    {"id": "e1", "nome": "sala",   "abrir": "http://192.168.1.251/roller/0?go=open", "fechar": "http://192.168.1.251/roller/0?go=close"},
+    {"id": "e2", "nome": "quarto", "abrir": "http://192.168.1.251/roller/1?go=open", "fechar": "http://192.168.1.251/roller/1?go=close"}
   ]
 }

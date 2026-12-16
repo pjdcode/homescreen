@@ -4,3 +4,4 @@ __pycache__/
 dados.json
 .env
 *.pem
+fotos/
